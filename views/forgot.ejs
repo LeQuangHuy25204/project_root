@@ -1,0 +1,13 @@
+<%- include('partials/header') %>
+<div class="container mt-4">
+  <h2>Quên mật khẩu</h2>
+  <form method="post">
+    <div class="mb-3">
+      <label class="form-label">Nhập email của bạn</label>
+      <input type="email" name="email" class="form-control" required>
+    </div>
+    <button class="btn btn-primary" type="submit">Gửi yêu cầu</button>
+    <a href="/login" class="btn btn-link">Quay lại đăng nhập</a>
+  </form>
+</div>
+<%- include('partials/footer') %>

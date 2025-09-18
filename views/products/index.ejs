@@ -1,0 +1,47 @@
+<%- include('../partials/header') %>
+<div class="container mt-4">
+  <h2>Danh sách sản phẩm</h2>
+  <form class="row mb-3" method="get" action="/products">
+    <div class="col-md-4">
+      <select name="supplier" class="form-select">
+        <option value="">-- Chọn nhà cung cấp --</option>
+        <% suppliers.forEach(s => { %>
+          <option value="<%= s._id %>" <%= selectedSupplier == s._id ? 'selected' : '' %>><%= s.name %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="col-md-4">
+      <input type="text" name="search" class="form-control" value="<%= search %>" placeholder="Tìm sản phẩm theo tên">
+    </div>
+    <div class="col-md-4">
+      <button class="btn btn-primary" type="submit">Tìm kiếm</button>
+    </div>
+  </form>
+  <a href="/products/create" class="btn btn-success mb-3">Thêm sản phẩm</a>
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Tên</th>
+        <th>Giá</th>
+        <th>Số lượng</th>
+        <th>Nhà cung cấp</th>
+        <th>Hành động</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% products.forEach(p => { %>
+        <tr>
+          <td><%= p.name %></td>
+          <td><%= p.price %></td>
+          <td><%= p.quantity %></td>
+          <td><%= p.supplier ? p.supplier.name : '' %></td>
+          <td>
+            <a href="/products/edit/<%= p._id %>" class="btn btn-warning btn-sm">Sửa</a>
+            <a href="/products/delete/<%= p._id %>" class="btn btn-danger btn-sm" onclick="return confirm('Xác nhận xóa?')">Xóa</a>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<%- include('../partials/footer') %>
