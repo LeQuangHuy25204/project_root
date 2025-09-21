@@ -8,5 +8,6 @@ router.get('/login', (req, res) => res.render('login'));
 router.post('/login', authController.login);
 router.get('/logout', authController.logout);
 router.get('/forgot', authController.forgot);
+router.post('/forgot', authController.forgot);
 
 module.exports = router;

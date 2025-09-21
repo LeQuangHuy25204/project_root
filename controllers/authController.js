@@ -33,5 +33,15 @@ exports.logout = (req, res) => {
 };
 
 exports.forgot = (req, res) => {
-  res.render('forgot'); // Chỉ render giao diện, chưa xử lý gửi mail
+  if (req.method === 'GET') return res.render('forgot', { message: null });
+  const { email } = req.body;
+  User.findOne({ email }).then(user => {
+    if (!user) {
+      return res.render('forgot', { message: 'Email không tồn tại trong hệ thống.' });
+    }
+    // Giả lập gửi mail (thực tế cần tích hợp nodemailer)
+    res.render('forgot', { message: 'Yêu cầu đặt lại mật khẩu đã được gửi tới email của bạn (giả lập).' });
+  }).catch(err => {
+    res.render('forgot', { message: 'Có lỗi xảy ra, vui lòng thử lại.' });
+  });
 };

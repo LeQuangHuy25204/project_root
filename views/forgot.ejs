@@ -9,5 +9,8 @@
     <button class="btn btn-primary" type="submit">Gửi yêu cầu</button>
     <a href="/login" class="btn btn-link">Quay lại đăng nhập</a>
   </form>
+  <% if (typeof message !== 'undefined' && message) { %>
+  <div class="alert alert-info"><%= message %></div>
+<% } %>
 </div>
 <%- include('partials/footer') %>
